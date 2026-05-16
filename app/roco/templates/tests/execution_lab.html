@@ -1,0 +1,35 @@
+{% extends "core_template.html" %}
+{% from 'macros/modals_macros.html' import file_uploads with context %}
+
+{% block stylesheet %} {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='tests/execution_lab.css') }}" type="text/css">
+{% endblock stylesheet %}
+
+{% block header %}
+  <h1 class="page-title">Execution Lab</h1>
+  {% if not workspace_is_empty %}
+    <a class="btn btn-outline-warning btn-sm" href="{{ url_for('tests.execution_configuration') }}">
+      Re-execute last test
+    </a>
+  {% endif %}
+{% endblock header %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body text-center" style="padding:3rem 2rem;">
+    <span data-feather="upload-cloud" style="width:48px;height:48px;color:#9ca3af;margin-bottom:1rem;"></span>
+    <h5 class="fw-semibold mb-1">Upload your test scripts</h5>
+    <p class="text-muted small mb-3">Supported formats: .py, .robot, .txt, .json, .xml, .zip and more</p>
+    <button class="btn btn-primary" type="button"
+            data-bs-toggle="modal" data-bs-target="#uploadModal">
+      Start New Execution
+    </button>
+  </div>
+</div>
+
+{{ file_uploads() }}
+
+<script>
+  {% include "tests/execution_lab.js" with context %}
+</script>
+{% endblock content %}

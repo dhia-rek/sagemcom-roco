@@ -1,0 +1,6 @@
+export ADMIN_PASSWD=secret
+export LANDING_DIRECTORY=test_temp/landing_layer
+export CONSUMER_DIRECTORY=test_temp/consumer_layer
+export RESOURCE_DIRECTORY=resources
+export OUTPUT_DIRECTORY=test_temp/output
+pytest

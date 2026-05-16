@@ -1,0 +1,70 @@
+{% macro file_uploads() %}
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content" style="border-radius:12px;border:none;box-shadow:0 20px 60px rgba(0,0,0,.15);">
+
+      <div class="modal-header" style="border-bottom:1px solid #e5e7eb;">
+        <h5 class="modal-title fw-semibold" id="uploadModalLabel">Upload Test Scripts</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                onclick="resetForm()"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <div class="row g-4">
+
+          <!-- Drop zone -->
+          <div class="col-lg-6">
+            <form id="drag-box">
+              <div id="drop-area"
+                   style="border:2px dashed #d1d5db;border-radius:10px;padding:3rem 2rem;
+                          text-align:center;background:#fafbff;transition:border-color .2s,background .2s;">
+                <span data-feather="upload-cloud"
+                      style="width:40px;height:40px;color:#9ca3af;margin-bottom:1rem;"></span>
+                <p style="color:#6b7280;margin:.5rem 0;">Drag &amp; drop files here, or</p>
+                <button type="button" class="btn btn-primary btn-sm mt-2"
+                        onclick="document.getElementById('rf-files').click();">
+                  Browse files
+                </button>
+                <input type="file" multiple style="display:none;"
+                       name="files[]" id="rf-files" class="form-control">
+              </div>
+            </form>
+          </div>
+
+          <!-- File list -->
+          <div class="col-lg-6">
+            <div id="uploads" style="display:none;">
+              <p class="text-muted small mb-2">Selected files</p>
+              <table class="table table-sm" style="font-size:.8rem;">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="file-enum"></tbody>
+              </table>
+            </div>
+            <div id="no-files-msg" style="color:#9ca3af;font-size:.85rem;margin-top:1rem;">
+              No files selected yet.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="modal-footer" style="border-top:1px solid #e5e7eb;">
+        <button type="button" class="btn btn-outline-secondary btn-sm"
+                data-bs-dismiss="modal" onclick="resetForm()">Cancel</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm"
+                onclick="resetForm()">Reset</button>
+        <button type="submit" disabled class="btn btn-primary btn-sm"
+                id="file-form-submit">Upload</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endmacro %}

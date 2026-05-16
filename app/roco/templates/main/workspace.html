@@ -1,0 +1,53 @@
+{% extends "core_template.html" %}
+
+{% block header %}
+  <h1 class="page-title">Workspace</h1>
+  {% if files %}
+    <button class="btn btn-outline-danger btn-sm" id="clear-workspace-button">
+      <span data-feather="trash-2" style="width:14px;height:14px;margin-right:4px;"></span>
+      Clear Workspace
+    </button>
+  {% endif %}
+{% endblock header %}
+
+{% block content %}
+{% if files %}
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th style="width:3rem;">#</th>
+            <th>File Name</th>
+            <th style="width:10rem;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for file in files %}
+            <tr>
+              <td class="text-muted">{{ loop.index }}</td>
+              <td>
+                <span data-feather="file-text" style="width:14px;height:14px;margin-right:6px;color:#9ca3af;"></span>
+                {{ file }}
+              </td>
+              <td>
+                <a class="btn btn-sm btn-outline-primary" href="/output/{{ file }}" download="{{ file }}">
+                  <span data-feather="download" style="width:13px;height:13px;margin-right:4px;"></span>
+                  Download
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <span data-feather="folder" ></span>
+    <p>Your workspace is empty.</p>
+  </div>
+{% endif %}
+
+<script src="{{ url_for('static', filename='main/workspace.js') }}"></script>
+{% endblock content %}

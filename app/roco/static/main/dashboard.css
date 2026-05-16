@@ -1,0 +1,7 @@
+/* Dashboard-specific overrides */
+.release-block .card {
+  transition: box-shadow .15s;
+}
+.release-block .card:hover {
+  box-shadow: 0 4px 16px rgba(82,44,191,.1);
+}

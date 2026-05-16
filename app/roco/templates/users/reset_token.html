@@ -1,0 +1,9 @@
+{% extends "users/auth_page.html" %}
+{% from "macros/form_macros.html" import password_set_forms with context %}
+
+{% block reset_password_form_content %}
+  <form autocomplete="off" method="POST">
+    {{ password_set_forms(form, title, 'users.login') }}
+
+  </form>
+{% endblock reset_password_form_content %}

@@ -1,0 +1,93 @@
+{% extends "core_template.html" %}
+
+{% block header %}
+    <h1 class="h2 ">Execution Settings</h1>
+    <div>
+        <button type="button" class="btn btn-success btn-flat" disabled id="run-btn">Run</button>
+        <button type="button" class="btn btn-warning btn-flat" id="configure-run-btn">Configure</button>
+    </div>
+{% endblock header %}
+
+
+{% block content %}
+
+    <div class="row mb-4 w-100 justify-content-center">
+        <div class="col-md-9 order-md-1 my-auto shadow-lg p-3 mb-5 bg-white rounded" id="file-list">
+            <div style="display:flex; justify-content:center">
+                <div style="width:80%">
+                    <label for="uploaded-robot-files">Select File To Run</label>
+                    <select class="form-control selected-file mt-1" id="uploaded-robot-files">
+                        {% for file in files %}
+                            <option>{{ file }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:center" class="mt-2">
+                <div style="width:80%">
+                    <label for="release-picker">Select Release</label>
+                    <select class="form-control mt-1" id="release-picker">
+                        <option>None</option>
+                        {% for release in releases %}
+                            <option value="{{ release.id }}">{{ release.tag }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:center" class="mt-2">
+                <div style="width:80%">
+                    <label for="release-picker">Select Environment</label>
+                    <select class="form-control mt-1" id="environment-picker">
+                        {% for env in environments %}
+                            <option value="{{ env.name }}">{{ env.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:center" class="mt-2">
+                <div style="width:80%">
+                    <label for="release-picker">Select Execution Mode</label>
+                    <select class="form-control mt-1" id="mode-picker">
+                        {% for mode in modes %}
+                            <option value="{{ mode.name }}">{{ mode.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row h-100 w-100 justify-content-center" style="display: flex; flex-wrap: wrap"
+         id="options-div">
+        {% for key, value in data.items() %}
+            <div class="col-md-3 order-md-1 shadow-lg p-3 mb-5 bg-white rounded"
+                 style=" display: flex; flex-direction: column; margin-left: 10px; margin-right: 10px">
+                <div class="text-center">
+                    {{ value['description'] }}
+                </div>
+                <div class="mb-2" style="margin-top: auto">
+                    <br>
+                    {% if value['params'] %}
+                        <div class="text-left">
+                            <label for="{{ key }}" class="form-label">{{ callback(key) }}</label>
+                            <input class="form-control" type="text" id="{{ key }}" placeholder="{{ value['params'] }}"
+                                   aria-label="default input example">
+
+                        </div>
+                    {% else %}
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="{{ key }}">
+                            <label class="form-check-label" for="{{ key }}">
+                                {{ callback(key) }}
+                            </label>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <script src="{{ url_for('static', filename='tests/configuration_panel.js') }}"></script>
+
+{% endblock content %}

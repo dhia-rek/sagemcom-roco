@@ -1,0 +1,90 @@
+* {
+    font-family: Montserrat, serif;
+}
+
+.halfem-margin-top {
+    margin-top: 0.5em !important;
+}
+
+.image-left {
+    padding-left: 0.1em;
+}
+
+.nav-img {
+    margin: 0.4em;
+}
+
+.img-circle {
+    border-radius: 50%;
+}
+
+.user-panel {
+    position: relative;
+    width: 100%;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.sidebar-menu > li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar .nav-link.active {
+    color: #49DFDA;
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    color: #333;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+}
+
+.sidebar-menu > li.header {
+    color: #fff;
+    background: #343a40;
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+}
+
+.sidebar-menu li.header {
+    padding: 10px 25px 10px 15px;
+    font-weight: 500;
+}
+
+.sidebar-menu > li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.project-repo {
+    position: fixed;
+    left: 1.2em;
+    bottom: 2em;
+    padding: 0.2em 0.2em 0.2em;
+}
+
+.copyright {
+    position: absolute;
+    font-size: 8px;
+    bottom: 0;
+    width: 100%;
+}
+
+.form-control-dark {
+    color: #fff;
+    background-color: rgba(255, 255, 255, .1);
+    border-color: rgba(255, 255, 255, .1);
+}

@@ -1,0 +1,29 @@
+{% extends "main/profile_settings.html" %}
+{% block dynamic_form %}
+    <div class="text-center">
+        <form class="form-signin" method="POST" action="" autocomplete="off">
+            <!-- Adding CSRF token -> Cross Site Request  Forgery Token -->
+            {{ form.hidden_tag() }}
+            <h4 class="mb-4 fw-normal">Set new user name.</h4>
+            {% if form.new_username.errors %}
+                <label for="new_username" class="sr-only">
+                    New User Name
+                </label>
+                {{ form.new_username(class="form-control is-invalid", type="text", id="new_username") }}
+                <div class="invalid-feedback mb-2">
+                    {% for error in form.new_username.errors %}
+                        <span>
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <label for="new_username" class="sr-only">
+                    New User Name
+                </label>
+                {{ form.new_username(class="form-control mb-3", type="text", id="new_username", placeholder="New Username") }}
+            {% endif %}
+            {{ form.submit(class="btn btn-primary w-100", type="submit") }}
+        </form>
+    </div>
+{% endblock dynamic_form %}

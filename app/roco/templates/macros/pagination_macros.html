@@ -1,0 +1,46 @@
+{# roco/templates/macros/modals_macros.html #}
+
+{% macro render_pagination_link(pagination_collection, redirect) %}
+
+    {% if pagination_collection.pages %}
+    <div class="col-sm-11 col-md-11 mt-2" style="display:flex; align-items: flex-end; justify-content: flex-end">
+        <!-- Pagination Links-->
+        <div class="text-right">
+            <a href="{{ url_for(redirect, page=pagination_collection.prev_num) }}"
+               class="btn btn-outline-dark {% if pagination_collection.page == 1 %}disabled{% endif %}">
+                &laquo;
+            </a>
+            <!-- Loop through the number of pages to display a link for each-->
+            {% for page_num in pagination_collection.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                {% if page_num %}
+                    <!-- Check for the active page and set the link to "Active"-->
+                    {% if pagination_collection.page == page_num %}
+                        <a href="{{ url_for(redirect, page=page_num) }}"
+                           class="btn btn-dark">
+                            {{ page_num }}
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for(redirect, page=page_num) }}"
+                           class="btn btn-outline-dark">
+                            {{ page_num }}
+                        </a>
+                    {% endif %}
+                {% else %}
+                    ...
+                {% endif %}
+            {% endfor %}
+            <a href="{{ url_for(redirect, page=pagination_collection.next_num) }}"
+               class="btn btn-outline-dark {% if pagination_collection.page == pagination_collection.pages %}disabled{% endif %}">
+                &raquo;
+            </a>
+        </div>
+    </div>
+    <div class="col-sm-11 col-md-11" style="display:flex; align-items: flex-end; justify-content: flex-end">
+        <p class="text-right mt-3">
+            Showing page {{ pagination_collection.page }} of {{ pagination_collection.pages }}
+        </p>
+    </div>
+    {% endif %}
+
+
+{% endmacro %}

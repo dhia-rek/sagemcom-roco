@@ -1,0 +1,43 @@
+{% extends "core_template.html" %}
+{% block stylesheet %} {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='tests/execution_results.css') }}" type="text/css">
+{% endblock stylesheet %}
+
+{% block header %}
+  <h1 class="page-title">Execution Results</h1>
+{% endblock header %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+
+    <div id="loader" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status" style="width:2.5rem;height:2.5rem;">
+        <span class="visually-hidden">Loading…</span>
+      </div>
+      <p class="text-muted mt-3 mb-0">Running test, please wait…</p>
+    </div>
+
+    <div class="table-responsive" id="table" style="display:none;">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Run ID</th>
+            <th>Name</th>
+            <th>Environment</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>User</th>
+            <th>Outputs</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='tests/execution_results.js') }}"></script>
+{% endblock content %}

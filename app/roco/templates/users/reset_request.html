@@ -1,0 +1,10 @@
+{% extends "users/auth_page.html" %}
+{% from "macros/form_macros.html" import email_send_form with context %}
+
+{% block reset_password_form_content %}
+
+  <form autocomplete="off" action="{{ url_for("users.reset_request") }}" method="POST">
+    {{ email_send_form(form, title, 'users.login') }}
+  </form>
+
+{% endblock reset_password_form_content %}

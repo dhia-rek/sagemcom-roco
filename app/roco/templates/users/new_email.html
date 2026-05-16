@@ -1,0 +1,29 @@
+{% extends "main/profile_settings.html" %}
+{% block dynamic_form %}
+    <div class="text-center">
+        <form class="form-signin" method="POST" action="" autocomplete="off">
+            <!-- Adding CSRF token -> Cross Site Request  Forgery Token -->
+            {{ form.hidden_tag() }}
+            <h4 class="mb-4 fw-normal">Set new contact e-mail.</h4>
+            {% if form.new_email.errors %}
+                <label for="new_email" class="sr-only">
+                    New Email Address
+                </label>
+                {{ form.new_email(class="form-control is-invalid", type="email", id="new_email") }}
+                <div class="invalid-feedback mb-2">
+                    {% for error in form.new_email.errors %}
+                        <span>
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <label for="new_email" class="sr-only">
+                    New Email Address
+                </label>
+                {{ form.new_email(class="form-control mb-3", type="email", id="new_email", placeholder="New Email") }}
+            {% endif %}
+            {{ form.submit(class="btn btn-primary w-100", type="submit") }}
+        </form>
+    </div>
+{% endblock dynamic_form %}

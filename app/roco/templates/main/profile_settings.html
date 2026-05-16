@@ -1,0 +1,68 @@
+{% extends "core_template.html" %}
+{% block stylesheet %} {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='users/my_profile.css') }}" type="text/css">
+{% endblock stylesheet %}
+
+{% block header %}
+  <h1 class="page-title">My Profile</h1>
+{% endblock header %}
+
+{% block content %}
+<div class="row g-4">
+
+  <!-- Settings menu -->
+  <div class="col-md-4 col-lg-3">
+    <div class="card">
+      <div class="card-header">Account Settings</div>
+      <div class="card-body p-2">
+        <div class="d-grid gap-2">
+          <a class="btn btn-outline-secondary btn-sm text-start"
+             href="{{ url_for('users.new_email') }}">
+            <span data-feather="mail" style="width:14px;height:14px;margin-right:6px;"></span>
+            Update Email
+          </a>
+          <a class="btn btn-outline-secondary btn-sm text-start"
+             href="{{ url_for('users.new_password') }}">
+            <span data-feather="lock" style="width:14px;height:14px;margin-right:6px;"></span>
+            Change Password
+          </a>
+          <a class="btn btn-outline-secondary btn-sm text-start"
+             href="{{ url_for('users.new_username') }}">
+            <span data-feather="edit-2" style="width:14px;height:14px;margin-right:6px;"></span>
+            Change Username
+          </a>
+          <a class="btn btn-outline-secondary btn-sm text-start"
+             href="{{ url_for('users.new_avatar') }}">
+            <span data-feather="image" style="width:14px;height:14px;margin-right:6px;"></span>
+            Change Avatar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic form / illustration -->
+  <div class="col-md-8 col-lg-9">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show mb-3" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="card">
+      <div class="card-body">
+        {% block dynamic_form %}
+          <img src="{{ url_for('static', filename='pictures/settings.svg') }}" alt="settings"
+               style="width:100%;max-width:420px;display:block;margin:0 auto;">
+        {% endblock dynamic_form %}
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock content %}

@@ -1,0 +1,19 @@
+{
+  "generic_automation": {
+    "short": "",
+    "long": "rpa",
+    "params": "",
+    "description": "Turn on generic automation mode.",
+    "default": "",
+    "nargs": "?",
+    "action": "store_true"
+  },
+  "debug_file": {
+    "short": "-b",
+    "long": "debugfile",
+    "params": "<file>",
+    "description": "A debug file that is written during execution.",
+    "default": "../../test/temp/debug_file.txt",
+    "nargs": 1
+  }
+}

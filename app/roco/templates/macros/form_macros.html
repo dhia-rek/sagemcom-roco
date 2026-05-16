@@ -1,0 +1,59 @@
+{# roco/templates/macros/form_macros.html #}
+
+{% macro password_set_forms(form, heading, page_route ) %}
+
+  {{ form.hidden_tag() }}
+
+  <h2 class="title">{{ heading }}</h2>
+
+  <div class="input-div pass">
+    <div class="i">
+      <i class="fas fa-lock"></i>
+    </div>
+    <div>
+      <h5>New Password</h5>
+      {{ form.password(class="input", type="password", id="password") }}
+    </div>
+  </div>
+  <div class="input-div pass-confirm">
+    <div class="i">
+      <i class="fas fa-lock"></i>
+    </div>
+    <div>
+      <h5>Confirm New Password</h5>
+      {{ form.confirm_password(class="input", type="password", oninput="check(this)") }}
+    </div>
+  </div>
+  <a href="{{ url_for(page_route) }}" id="custom-a">Sign-in</a>
+  {{ form.submit(class="my-btn", type="submit") }}
+
+{% endmacro %}
+
+{% macro email_send_form(form, heading, page_route) %}
+
+{{ form.csrf_token() }}
+
+  <h2 class="title">{{ heading }}</h2>
+  <div class="input-div username">
+    <div class="i">
+      <i class="fas fa-user"></i>
+    </div>
+    <div class="div">
+      <h5>E-mail</h5>
+      {% if form.email.errors %}
+        {{ form.email(class="input invalid") }}
+        <div class="invalid-feedback">
+          {% for error in form.email.errors %}
+            <span>
+              {{ error }}
+            </span>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ form.email(class="input", type="email") }}
+      {% endif %}
+    </div>
+  </div>
+  <a href="{{ url_for(page_route) }}" id="custom-a">Sign-in</a>
+  {{ form.submit(class="my-btn", type="submit") }}
+{% endmacro %}

@@ -1,0 +1,71 @@
+version: "3.7"
+
+services:
+  app:
+    build:
+      context: app
+      dockerfile: Dockerfile
+    container_name: app
+    command: python manage.py run -h 0.0.0.0 # Flask default redirection
+    volumes:
+      - ./app/:/usr/src/roco/
+      - ./test_temp/:/usr/src/roco/test_temp
+      - ./resources/:/usr/src/roco/resources
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    depends_on:
+      - redis
+    ports:
+      - "${DOCKER_WEB_PORT:-127.0.0.1:5000}:5000"
+    env_file:
+      - .env.test
+    environment:
+      - DISPLAY=:99
+
+  redis:
+    image: redis:6.2.4-buster
+    env_file:
+      - .env.test
+    restart: unless-stopped
+    stop_grace_period: "3s"
+    ports:
+      - "6379:6739"
+    volumes:
+      - "redis:/data"
+
+  worker:
+    build:
+      context: app
+      args:
+        - "FLASK_ENV=${FLASK_ENV:-development}"
+    command: rq worker -u "redis://redis:6379/0"
+    depends_on:
+      - "redis"
+    env_file:
+      - .env.test
+    stop_grace_period: "3s"
+    volumes:
+      - "${DOCKER_WEB_VOLUME:-./app:/usr/src/roco}"
+      - "${DOCKER_WEB_VOLUME:-./test_temp/:/usr/src/roco/test_temp}"
+      - "${DOCKER_WEB_VOLUME:-./resources/:/usr/src/roco/resources}"
+
+  db:
+    image: postgres:13-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+    - "5432:5432"
+    environment:
+      - POSTGRES_USER=roco
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=roco_db
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "1337:80"
+    depends_on:
+      - app
+volumes:
+  postgres_data:
+  redis: { }
+  app:

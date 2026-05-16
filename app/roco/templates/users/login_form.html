@@ -1,0 +1,59 @@
+{% extends "users/auth_page.html" %}
+{% block login_form_content %}
+
+    <form autocomplete="off" action="" method="POST">
+        {{ form.hidden_tag() }}
+        <div style="text-align:center;margin-bottom:1.25rem;">
+          <span style="font-size:1.6rem;font-weight:800;letter-spacing:-.5px;color:#111827;">
+            Ro<span style="color:#522cbf;">Co</span>
+          </span>
+        </div>
+        <h2 class="title">Welcome back</h2>
+        <div class="input-div username">
+            <div class="i">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="div">
+                <h5>Username</h5>
+                {% if form.username.errors %}
+                    {{ form.username(class="input invalid") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.username.errors %}
+                            <span>{{ error }}</span> {% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.username(class="input") }}
+                {% endif %}
+
+            </div>
+        </div>
+        <div class="input-div pass">
+            <div class="i">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div>
+                <h5>Password</h5>
+                {{ form.password(class="input", required="required") }}
+            </div>
+        </div>
+        <a href="{{ url_for('users.reset_request') }}" id="custom-a">Forgot Password?</a>
+        <a href="{{ url_for('users.register') }}" id="custom-a">Sign-up</a>
+        <div class="form-check">
+            {{ form.remember(class="form-check-input") }}
+            {{ form.remember.label(class="form-check-label") }}
+        </div>
+        {{ form.submit(class="my-btn", type="submit") }}
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+                {% for message in messages %}
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            You were logged out.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+{% endblock login_form_content %}

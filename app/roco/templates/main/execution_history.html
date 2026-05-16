@@ -1,0 +1,57 @@
+{% extends "core_template.html" %}
+{% from "macros/pagination_macros.html" import render_pagination_link with context %}
+
+{% block header %}
+  <h1 class="page-title">Execution History</h1>
+{% endblock header %}
+
+{% block content %}
+{% if current_user.executions %}
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Environment</th>
+            <th>Mode</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Release</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for release in executions.keys() %}
+            {% for execution in executions[release] %}
+              <tr>
+                <td class="text-muted">#{{ execution.execution_id }}</td>
+                <td class="fw-medium">{{ execution.execution_name }}</td>
+                <td>{{ execution.environment }}</td>
+                <td>{{ execution.execution_mode }}</td>
+                <td>
+                  {% if execution.execution_status.name == 'PASS' %}
+                    <span class="tag tag-pass">PASS</span>
+                  {% else %}
+                    <span class="tag tag-fail">FAIL</span>
+                  {% endif %}
+                </td>
+                <td class="text-muted">{{ execution.execution_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ release }}</td>
+              </tr>
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer">
+      {{ render_pagination_link(executions, 'main.execution_history') }}
+    </div>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <span data-feather="inbox" ></span>
+    <p>No executions recorded yet.</p>
+  </div>
+{% endif %}
+{% endblock content %}

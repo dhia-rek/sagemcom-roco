@@ -1,0 +1,22 @@
+{
+  "_allowed_extensions": [
+    ".robot",
+    ".txt",
+    ".rst",
+    ".rest",
+    ".json",
+    ".xml",
+    ".csv",
+    ".xslx",
+    ".zip",
+    ".html",
+    ".md",
+    ".py",
+    "html",
+    "xml"
+  ],
+  "_curr_dir": "/usr/src/roco/test_temp/landing_layer",
+  "_zip_extension": ".zip",
+  "_unknown_format_exception": "Unrecognized file format, exiting process.",
+  "_consumer_layer": "/usr/src/roco/test_temp/consumer_layer"
+}
